@@ -22,11 +22,6 @@ tr.off{opacity:.45}a{color:var(--acc)}.up{color:var(--up)}.down{color:var(--down
 <h1>Toyota RAV4 Hybrid V поколения · Днепр</h1>
 <div class="mut" id="status">Загружаю замеры…</div>
 
-<section class="card">
-<button id="refresh">Обновить объявления</button> <span class="mut" id="refreshMsg"></span>
-<div id="setup" hidden><p class="mut">Один раз нужен токен GitHub: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">создать</a>. Repository access: только rav4-tracker. Permissions: Actions → Read and write. Токен сохранится только в этом браузере.</p>
-<input id="token" type="password" autocomplete="off" placeholder="Токен GitHub"> <button id="tokenSave">Сохранить</button></div></section>
-
 <section class="card"><h2>Моя машина</h2>
 <div class="form">
 <label>Год<select id="year"><option selected>2019</option><option>2020</option></select></label>
@@ -104,38 +99,5 @@ async function load(){
 }
 load().catch(()=>{$('status').textContent='Не удалось загрузить данные.'});
 
-const say=t=>{$('refreshMsg').textContent=t}, sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const getToken=()=>{try{return localStorage.getItem('ghToken')}catch{return null}};
-async function refresh(){
-  const token=getToken();
-  if(!token){$('setup').hidden=false;return}
-  const gh=(path,opt={})=>fetch(REPO+path,{...opt,cache:'no-store',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+token}});
-  $('refresh').disabled=true;
-  try{
-    const since=Date.now()-60000;
-    say('Запускаю поиск…');
-    const r=await gh('/actions/workflows/update.yml/dispatches',{method:'POST',body:JSON.stringify({ref:'main'})});
-    if(r.status===401||r.status===403){localStorage.removeItem('ghToken');$('setup').hidden=false;say('Токен не подошёл. Введите новый.');return}
-    if(!r.ok){say('GitHub не принял запуск: ошибка '+r.status);return}
-    say('Ищу объявления, это займёт около минуты…');
-    for(let i=0;i<36;i++){
-      await sleep(5000);
-      const q=await gh('/actions/workflows/update.yml/runs?event=workflow_dispatch&per_page=1');
-      if(!q.ok)continue;
-      const run=(await q.json()).workflow_runs[0];
-      if(!run||Date.parse(run.created_at)<since||run.status!=='completed')continue;
-      if(run.conclusion!=='success'){say('Обновление не удалось. Проверьте ключ RIA_API_KEY и журнал в Actions.');return}
-      await sleep(3000);await load();say('Список обновлён.');return;
-    }
-    say('Поиск ещё идёт. Обновите страницу через пару минут.');
-  }catch{say('Нет связи с GitHub. Попробуйте позже.')}
-  finally{$('refresh').disabled=false}
-}
-$('refresh').addEventListener('click',refresh);
-$('tokenSave').addEventListener('click',()=>{
-  const t=$('token').value.trim();if(!t)return;
-  try{localStorage.setItem('ghToken',t)}catch{say('Браузер не даёт сохранить токен.');return}
-  $('token').value='';$('setup').hidden=true;refresh();
-});
 </script>
 </body></html>
