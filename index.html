@@ -19,7 +19,7 @@ tr.off{opacity:.45}a{color:var(--acc)}.up{color:var(--up)}.down{color:var(--down
 </style>
 </head>
 <body><main>
-<h1>Toyota RAV4 Hybrid · Днепр</h1>
+<h1>Toyota RAV4 Hybrid V поколения · Днепр</h1>
 <div class="mut" id="status">Загружаю замеры…</div>
 
 <section class="card">
@@ -29,7 +29,7 @@ tr.off{opacity:.45}a{color:var(--acc)}.up{color:var(--up)}.down{color:var(--down
 
 <section class="card"><h2>Моя машина</h2>
 <div class="form">
-<label>Год<select id="year"><option>2018</option><option selected>2019</option><option>2020</option></select></label>
+<label>Год<select id="year"><option selected>2019</option><option>2020</option></select></label>
 <label>Моя цена, $<input id="price" type="number" min="0" step="100" placeholder="например 29000"></label>
 <label>Была в ДТП<select id="acc"><option value="0">Нет</option><option value="1">Да</option></select></label>
 </div><div class="mut" id="saved"></div></section>
@@ -47,9 +47,10 @@ tr.off{opacity:.45}a{color:var(--acc)}.up{color:var(--up)}.down{color:var(--down
 const $=id=>document.getElementById(id), money=n=>Math.round(n).toLocaleString('ru-RU')+' $';
 let snaps=[];
 const median=a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+const damaged=()=>snaps.length?snaps[snaps.length-1].items.filter(i=>i.accident&&i.year>=2019).length:0;
 function comparable(i){
-  const y=+$('year').value, years=y>=2019?[2019,2020]:[2018];
-  return years.includes(i.year) && (+$('acc').value===1 || !i.accident);
+  // V поколение: 2019–2020. Машины после ДТП сравниваем между собой, если их хотя бы три
+  return [2019,2020].includes(i.year) && i.accident===(+$('acc').value===1 && damaged()>=3);
 }
 function el(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
 function render(){
@@ -61,7 +62,8 @@ function render(){
   if(p.length){
     const med=median(p); $('min').textContent=money(Math.min(...p)); $('med').textContent=money(med); $('max').textContent=money(Math.max(...p));
     const v=$('verdict'); v.className='';
-    if(!my){v.textContent='Введите свою цену';$('why').textContent='Сравню её с медианой похожих объявлений.'}
+    if(my&&+$('acc').value===1&&damaged()<3){v.textContent='Сравнение только с целыми машинами';$('why').textContent='Объявлений после ДТП слишком мало. Ваша машина обычно должна стоить дешевле медианы целых, насколько — зависит от повреждений.'}
+    else if(!my){v.textContent='Введите свою цену';$('why').textContent='Сравню её с медианой похожих объявлений.'}
     else{
       const d=(my-med)/med*100, t=Math.abs(d).toFixed(1)+'%';
       if(d>5){v.textContent='Стоит снизить цену';v.className='down';$('why').textContent='Вы на '+t+' выше медианы. Ориентир: '+money(med*1.02)+'.'}

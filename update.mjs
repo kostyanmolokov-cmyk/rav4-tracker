@@ -11,7 +11,8 @@ async function api(path, params) {
 }
 const found = await api('/auto/search', {
   category_id: 1, 'marka_id[0]': 79, 'model_id[0]': 715, 's_yers[0]': 2018, 'po_yers[0]': 2020,
-  'state[0]': 11, 'city[0]': 11, 'type[0]': 5, countpage: 50,
+  // фильтр по топливу не задаём: продавцы иногда указывают его неверно
+  'state[0]': 11, 'city[0]': 11, countpage: 100,
 });
 const ids = found?.result?.search_result?.ids;
 if (!ids?.length) throw new Error('Поиск вернул пустой список, замер не записан');
@@ -19,7 +20,10 @@ const items = [];
 for (const id of ids) {
   const a = await api('/auto/info', { auto_id: id });
   const year = a?.autoData?.year, price = a?.USD;
-  if (a?.autoData?.isSold || !year || !price || year < 2018 || year > 2020) continue;
+  if (a?.autoData?.isSold || !year || !price || year < 2019 || year > 2020) continue;
+  // гибрид: по полю топлива или по тексту на русском, украинском, английском
+  const text = [a.title, a.autoData.fuelName, a.autoData.version, a.autoData.description].join(' ');
+  if (!/hybrid|гибрид|гібрид/i.test(text)) continue;
   items.push({ id: String(id), year, trim: a.autoData.version || '', price, km: a.autoData.raceInt ?? '',
     accident: Boolean(a.autoInfoBar?.damage), note: '', url: 'https://auto.ria.com' + (a.linkToView || '') });
 }
