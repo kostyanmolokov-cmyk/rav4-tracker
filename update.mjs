@@ -19,7 +19,7 @@ const items = [];
 for (const id of ids) {
   const a = await api('/auto/info', { auto_id: id });
   const year = a?.autoData?.year, price = a?.USD;
-  if (!year || !price || year < 2018 || year > 2020) continue;
+  if (a?.autoData?.isSold || !year || !price || year < 2018 || year > 2020) continue;
   items.push({ id: String(id), year, trim: a.autoData.version || '', price, km: a.autoData.raceInt ?? '',
     accident: Boolean(a.autoInfoBar?.damage), note: '', url: 'https://auto.ria.com' + (a.linkToView || '') });
 }

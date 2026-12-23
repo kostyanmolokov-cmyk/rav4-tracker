@@ -15,12 +15,17 @@ main{max-width:860px;margin:auto;padding:20px 16px 48px}h1{font-size:22px;margin
 input,select{font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:150px}
 #verdict{font-size:20px;font-weight:700}.stats{display:flex;gap:24px;flex-wrap:wrap;margin-top:10px}.stats b{display:block;font-size:20px}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
-tr.off{opacity:.45}a{color:var(--acc)}.up{color:var(--up)}.down{color:var(--down)}svg{width:100%;height:160px}
+tr.off{opacity:.45}a{color:var(--acc)}.up{color:var(--up)}.down{color:var(--down)}svg{width:100%;height:160px}button{font:inherit;padding:10px 16px;border:0;border-radius:8px;background:var(--acc);color:var(--bg);cursor:pointer}button:disabled{opacity:.5}
 </style>
 </head>
 <body><main>
 <h1>Toyota RAV4 Hybrid · Днепр</h1>
 <div class="mut" id="status">Загружаю замеры…</div>
+
+<section class="card">
+<button id="refresh">Обновить объявления</button> <span class="mut" id="refreshMsg"></span>
+<div id="setup" hidden><p class="mut">Один раз нужен токен GitHub: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">создать</a>. Repository access: только rav4-tracker. Permissions: Actions → Read and write. Токен сохранится только в этом браузере.</p>
+<input id="token" type="password" autocomplete="off" placeholder="Токен GitHub"> <button id="tokenSave">Сохранить</button></div></section>
 
 <section class="card"><h2>Моя машина</h2>
 <div class="form">
@@ -72,8 +77,6 @@ function render(){
     const change=prev&&!before.has(i.id)?el('td','новое'):el('td',diff?(diff>0?'+':'−')+money(Math.abs(diff)):'—',diff>0?'up':diff<0?'down':'');
     tr.append(td,el('td',money(i.price)),change,el('td',i.km),el('td',i.note||''));return tr;
   }));
-  if(prev){const now=new Set(last.items.map(i=>i.id));
-    for(const i of prev.items)if(!now.has(i.id)){const tr=el('tr',null,'off');tr.append(el('td',i.year+' '+(i.trim||'')),el('td',money(i.price)),el('td','снято'),el('td',i.km),el('td','Возможно, продано'));$('rows').append(tr)}}
   chart();
 }
 function chart(){
@@ -90,6 +93,47 @@ function chart(){
 }
 try{const d=JSON.parse(localStorage.getItem('mycar'));if(d){$('year').value=d.year;$('price').value=d.price;$('acc').value=d.acc}}catch{}
 for(const id of['year','price','acc'])$(id).addEventListener('input',()=>{render();try{localStorage.setItem('mycar',JSON.stringify({year:$('year').value,price:$('price').value,acc:$('acc').value}));$('saved').textContent='Сохранено в этом браузере'}catch{}});
-fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{snaps=d.sort((a,b)=>a.date.localeCompare(b.date));render()}).catch(()=>{$('status').textContent='Не удалось загрузить data.json.'});
+const REPO='https://api.github.com/repos/kostyanmolokov-cmyk/rav4-tracker';
+async function load(){
+  let r=await fetch(REPO+'/contents/data.json',{cache:'no-store',headers:{Accept:'application/vnd.github.raw+json'}}).catch(()=>null);
+  if(!r||!r.ok)r=await fetch('data.json',{cache:'no-store'});
+  if(!r.ok)throw 0;
+  snaps=(await r.json()).sort((a,b)=>a.date.localeCompare(b.date));render();
+}
+load().catch(()=>{$('status').textContent='Не удалось загрузить данные.'});
+
+const say=t=>{$('refreshMsg').textContent=t}, sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const getToken=()=>{try{return localStorage.getItem('ghToken')}catch{return null}};
+async function refresh(){
+  const token=getToken();
+  if(!token){$('setup').hidden=false;return}
+  const gh=(path,opt={})=>fetch(REPO+path,{...opt,cache:'no-store',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+token}});
+  $('refresh').disabled=true;
+  try{
+    const since=Date.now()-60000;
+    say('Запускаю поиск…');
+    const r=await gh('/actions/workflows/update.yml/dispatches',{method:'POST',body:JSON.stringify({ref:'main'})});
+    if(r.status===401||r.status===403){localStorage.removeItem('ghToken');$('setup').hidden=false;say('Токен не подошёл. Введите новый.');return}
+    if(!r.ok){say('GitHub не принял запуск: ошибка '+r.status);return}
+    say('Ищу объявления, это займёт около минуты…');
+    for(let i=0;i<36;i++){
+      await sleep(5000);
+      const q=await gh('/actions/workflows/update.yml/runs?event=workflow_dispatch&per_page=1');
+      if(!q.ok)continue;
+      const run=(await q.json()).workflow_runs[0];
+      if(!run||Date.parse(run.created_at)<since||run.status!=='completed')continue;
+      if(run.conclusion!=='success'){say('Обновление не удалось. Проверьте ключ RIA_API_KEY и журнал в Actions.');return}
+      await sleep(3000);await load();say('Список обновлён.');return;
+    }
+    say('Поиск ещё идёт. Обновите страницу через пару минут.');
+  }catch{say('Нет связи с GitHub. Попробуйте позже.')}
+  finally{$('refresh').disabled=false}
+}
+$('refresh').addEventListener('click',refresh);
+$('tokenSave').addEventListener('click',()=>{
+  const t=$('token').value.trim();if(!t)return;
+  try{localStorage.setItem('ghToken',t)}catch{say('Браузер не даёт сохранить токен.');return}
+  $('token').value='';$('setup').hidden=true;refresh();
+});
 </script>
 </body></html>
