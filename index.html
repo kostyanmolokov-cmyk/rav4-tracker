@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RAV4 Hybrid Днепр: трекер цен</title>
+<meta name="claude:search" content="Трекер цен на объявления Toyota RAV4 Hybrid в Днепре. Показывает медиану цен конкурентов, историю замеров и подсказывает, снижать или поднимать свою цену.">
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1c1b19;--mut:#6d6a63;--line:#e3e0d9;--acc:#1f5fbf;--up:#1d7a46;--down:#b3372b}
+@media(prefers-color-scheme:dark){:root{--bg:#151514;--card:#1f1f1d;--ink:#eeece7;--mut:#a29e95;--line:#33322f;--acc:#7aa9f0;--up:#5ec48a;--down:#f08a7d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:20px 16px 48px}h1{font-size:22px;margin:0 0 2px}h2{font-size:16px;margin:0 0 10px}
+.mut{color:var(--mut);font-size:13px}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:14px}
+.form{display:flex;gap:12px;flex-wrap:wrap}label{font-size:13px;color:var(--mut);display:flex;flex-direction:column;gap:4px}
+input,select{font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:150px}
+#verdict{font-size:20px;font-weight:700}.stats{display:flex;gap:24px;flex-wrap:wrap;margin-top:10px}.stats b{display:block;font-size:20px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+tr.off{opacity:.45}a{color:var(--acc)}.up{color:var(--up)}.down{color:var(--down)}svg{width:100%;height:160px}
+</style>
+</head>
+<body><main>
+<h1>Toyota RAV4 Hybrid · Днепр</h1>
+<div class="mut" id="status">Загружаю замеры…</div>
+
+<section class="card"><h2>Моя машина</h2>
+<div class="form">
+<label>Год<select id="year"><option>2018</option><option selected>2019</option><option>2020</option></select></label>
+<label>Моя цена, $<input id="price" type="number" min="0" step="100" placeholder="например 29000"></label>
+<label>Была в ДТП<select id="acc"><option value="0">Нет</option><option value="1">Да</option></select></label>
+</div><div class="mut" id="saved"></div></section>
+
+<section class="card"><div id="verdict">—</div><div class="mut" id="why"></div>
+<div class="stats"><div><span class="mut">Минимум</span><b id="min">—</b></div><div><span class="mut">Медиана</span><b id="med">—</b></div><div><span class="mut">Максимум</span><b id="max">—</b></div><div><span class="mut">Конкурентов</span><b id="cnt">—</b></div></div></section>
+
+<section class="card"><h2>Медиана по замерам</h2><div id="chart" class="mut"></div></section>
+
+<section class="card"><h2>Объявления (последний замер)</h2><div class="mut">Бледные строки не участвуют в расчёте.</div>
+<div class="scroll"><table><thead><tr><th>Авто</th><th>Цена</th><th>Изменение</th><th>Пробег, тыс.</th><th>Примечание</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<p class="mut">Данные: <a href="https://auto.ria.com/" target="_blank" rel="noopener">AUTO.RIA</a>. Это цены в объявлениях, а не цены реальных сделок. Обычно при торге цена немного снижается. Выборка маленькая, поэтому выводы ориентировочные.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id), money=n=>Math.round(n).toLocaleString('ru-RU')+' $';
+let snaps=[];
+const median=a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+function comparable(i){
+  const y=+$('year').value, years=y>=2019?[2019,2020]:[2018];
+  return years.includes(i.year) && (+$('acc').value===1 || !i.accident);
+}
+function el(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
+function render(){
+  if(!snaps.length)return;
+  const last=snaps[snaps.length-1], prev=snaps[snaps.length-2];
+  $('status').textContent='Последний замер: '+last.date+' · всего замеров: '+snaps.length;
+  const comp=last.items.filter(comparable), p=comp.map(i=>i.price), my=+$('price').value;
+  $('cnt').textContent=p.length;
+  if(p.length){
+    const med=median(p); $('min').textContent=money(Math.min(...p)); $('med').textContent=money(med); $('max').textContent=money(Math.max(...p));
+    const v=$('verdict'); v.className='';
+    if(!my){v.textContent='Введите свою цену';$('why').textContent='Сравню её с медианой похожих объявлений.'}
+    else{
+      const d=(my-med)/med*100, t=Math.abs(d).toFixed(1)+'%';
+      if(d>5){v.textContent='Стоит снизить цену';v.className='down';$('why').textContent='Вы на '+t+' выше медианы. Ориентир: '+money(med*1.02)+'.'}
+      else if(d<-5){v.textContent='Можно поднять цену';v.className='up';$('why').textContent='Вы на '+t+' ниже медианы. Ориентир: '+money(med*0.98)+'.'}
+      else{v.textContent='Цена в рынке';$('why').textContent='Отклонение от медианы '+t+'. Менять пока не нужно.'}
+    }
+  }else{$('verdict').textContent='Нет похожих объявлений';['min','med','max'].forEach(k=>$(k).textContent='—');$('why').textContent=''}
+  const before=new Map((prev?prev.items:[]).map(i=>[i.id,i.price]));
+  $('rows').replaceChildren(...[...last.items].sort((a,b)=>a.price-b.price).map(i=>{
+    const tr=el('tr',null,comparable(i)?'':'off'), td=el('td'), a=el('a',i.year+' '+(i.trim||'')+(i.plate?' · '+i.plate:''));
+    if(String(i.url).startsWith('https://')){a.href=i.url;a.target='_blank';a.rel='noopener'} td.append(a);
+    const old=before.has(i.id)?before.get(i.id):i.was, diff=old?i.price-old:0;
+    const change=prev&&!before.has(i.id)?el('td','новое'):el('td',diff?(diff>0?'+':'−')+money(Math.abs(diff)):'—',diff>0?'up':diff<0?'down':'');
+    tr.append(td,el('td',money(i.price)),change,el('td',i.km),el('td',i.note||''));return tr;
+  }));
+  if(prev){const now=new Set(last.items.map(i=>i.id));
+    for(const i of prev.items)if(!now.has(i.id)){const tr=el('tr',null,'off');tr.append(el('td',i.year+' '+(i.trim||'')),el('td',money(i.price)),el('td','снято'),el('td',i.km),el('td','Возможно, продано'));$('rows').append(tr)}}
+  chart();
+}
+function chart(){
+  const pts=snaps.map(s=>{const p=s.items.filter(comparable).map(i=>i.price);return p.length?{d:s.date,v:median(p)}:null}).filter(Boolean);
+  if(pts.length<2){$('chart').textContent='График появится после второго замера.';return}
+  const vs=pts.map(p=>p.v),lo=Math.min(...vs)-500,hi=Math.max(...vs)+500,W=800,H=160;
+  const x=i=>40+i*(W-80)/(pts.length-1), y=v=>20+(hi-v)/(hi-lo)*(H-55), ns='http://www.w3.org/2000/svg';
+  const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  const add=(t,a,text)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);if(text)e.textContent=text;svg.append(e)};
+  add('polyline',{points:pts.map((p,i)=>x(i)+','+y(p.v)).join(' '),fill:'none',stroke:'var(--acc)','stroke-width':2.5});
+  pts.forEach((p,i)=>{add('circle',{cx:x(i),cy:y(p.v),r:4,fill:'var(--acc)'});
+    if(pts.length<8||i===0||i===pts.length-1){add('text',{x:x(i),y:y(p.v)-9,'text-anchor':'middle',fill:'var(--ink)','font-size':12},money(p.v));add('text',{x:x(i),y:H-6,'text-anchor':'middle',fill:'var(--mut)','font-size':11},p.d.slice(5))}});
+  $('chart').replaceChildren(svg);
+}
+try{const d=JSON.parse(localStorage.getItem('mycar'));if(d){$('year').value=d.year;$('price').value=d.price;$('acc').value=d.acc}}catch{}
+for(const id of['year','price','acc'])$(id).addEventListener('input',()=>{render();try{localStorage.setItem('mycar',JSON.stringify({year:$('year').value,price:$('price').value,acc:$('acc').value}));$('saved').textContent='Сохранено в этом браузере'}catch{}});
+fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{snaps=d.sort((a,b)=>a.date.localeCompare(b.date));render()}).catch(()=>{$('status').textContent='Не удалось загрузить data.json.'});
+</script>
+</body></html>

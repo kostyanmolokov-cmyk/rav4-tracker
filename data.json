@@ -1,0 +1,87 @@
+[
+ {
+  "date": "2026-12-23",
+  "items": [
+   {
+    "id": "40460033",
+    "year": 2020,
+    "trim": "Premium AWD",
+    "price": 31500,
+    "km": 135,
+    "accident": false,
+    "note": "",
+    "url": "https://auto.ria.com/uk/auto_toyota_rav4_40460033.html"
+   },
+   {
+    "id": "39177714",
+    "year": 2018,
+    "trim": "",
+    "price": 23000,
+    "km": 90,
+    "accident": true,
+    "note": "",
+    "url": "https://auto.ria.com/uk/auto_toyota_rav4_39177714.html"
+   },
+   {
+    "id": "40794898",
+    "year": 2020,
+    "trim": "Lounge",
+    "price": 29399,
+    "km": 99,
+    "accident": false,
+    "note": "",
+    "url": "https://auto.ria.com/uk/auto_toyota_rav4_40794898.html"
+   },
+   {
+    "id": "40422743",
+    "year": 2020,
+    "trim": "Premium+",
+    "price": 35000,
+    "km": 72,
+    "accident": false,
+    "note": "",
+    "url": "https://auto.ria.com/uk/auto_toyota_rav4_40422743.html"
+   },
+   {
+    "id": "39584925",
+    "year": 2018,
+    "trim": "IV FL",
+    "price": 25000,
+    "km": 150,
+    "accident": false,
+    "note": "",
+    "url": "https://auto.ria.com/uk/auto_toyota_rav4_39584925.html"
+   },
+   {
+    "id": "40634882",
+    "year": 2019,
+    "trim": "Style",
+    "price": 27999,
+    "km": 140,
+    "accident": false,
+    "note": "",
+    "url": "https://auto.ria.com/uk/auto_toyota_rav4_40634882.html"
+   },
+   {
+    "id": "38925610",
+    "year": 2018,
+    "trim": "IV FL",
+    "price": 22500,
+    "km": 170,
+    "accident": false,
+    "note": "",
+    "url": "https://auto.ria.com/uk/auto_toyota_rav4_38925610.html"
+   },
+   {
+    "id": "40320126",
+    "year": 2019,
+    "trim": "",
+    "price": 28999,
+    "km": 183,
+    "accident": false,
+    "note": "",
+    "url": "https://auto.ria.com/uk/auto_toyota_rav4_40320126.html"
+   }
+  ]
+ }
+]
