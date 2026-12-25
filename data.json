@@ -63,5 +63,80 @@
     "url": "https://auto.ria.com/uk/auto_toyota_rav4_40694842.html"
    }
   ]
+ },
+ {
+  "date": "2026-12-25",
+  "items": [
+   {
+    "id": "40460033",
+    "year": 2020,
+    "trim": "Premium AWD",
+    "price": 31500,
+    "km": 136,
+    "accident": false,
+    "note": "",
+    "url": "https://auto.ria.com/uk/auto_toyota_rav4_40460033.html"
+   },
+   {
+    "id": "40794898",
+    "year": 2020,
+    "trim": "Lounge",
+    "price": 29405,
+    "km": 99,
+    "accident": false,
+    "note": "",
+    "url": "https://auto.ria.com/uk/auto_toyota_rav4_40794898.html"
+   },
+   {
+    "id": "40422743",
+    "year": 2020,
+    "trim": "Premium+",
+    "price": 35000,
+    "km": 72,
+    "accident": false,
+    "note": "",
+    "url": "https://auto.ria.com/uk/auto_toyota_rav4_40422743.html"
+   },
+   {
+    "id": "40634882",
+    "year": 2019,
+    "trim": "Style",
+    "price": 27999,
+    "km": 140,
+    "accident": false,
+    "note": "",
+    "url": "https://auto.ria.com/uk/auto_toyota_rav4_40634882.html"
+   },
+   {
+    "id": "40320126",
+    "year": 2019,
+    "trim": "",
+    "price": 28999,
+    "km": 183,
+    "accident": false,
+    "note": "",
+    "url": "https://auto.ria.com/uk/auto_toyota_rav4_40320126.html"
+   },
+   {
+    "id": "40694842",
+    "year": 2020,
+    "trim": "Lounge",
+    "price": 29999,
+    "km": 84,
+    "accident": false,
+    "note": "Топливо указано как бензин",
+    "url": "https://auto.ria.com/uk/auto_toyota_rav4_40694842.html"
+   },
+   {
+    "id": "40826697",
+    "year": 2019,
+    "trim": "",
+    "price": 27000,
+    "km": 96,
+    "accident": true,
+    "note": "",
+    "url": "https://auto.ria.com/uk/auto_toyota_rav4_40826697.html"
+   }
+  ]
  }
 ]
