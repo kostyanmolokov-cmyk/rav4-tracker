@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ford Focus III Titanium 2015–2016: объявления</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1c1b19;--mut:#6d6a63;--line:#e3e0d9;--acc:#1f5fbf;--up:#1d7a46;--down:#b3372b}
+@media(prefers-color-scheme:dark){:root{--bg:#151514;--card:#1f1f1d;--ink:#eeece7;--mut:#a29e95;--line:#33322f;--acc:#7aa9f0;--up:#5ec48a;--down:#f08a7d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:20px 16px 48px}h1{font-size:22px;margin:0 0 2px}h2{font-size:16px;margin:0 0 10px}
+.mut{color:var(--mut);font-size:13px}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:14px}
+.form{display:flex;gap:12px;flex-wrap:wrap}label{font-size:13px;color:var(--mut);display:flex;flex-direction:column;gap:4px}
+input,select{font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:150px}
+#verdict{font-size:20px;font-weight:700}.stats{display:flex;gap:24px;flex-wrap:wrap;margin-top:10px}.stats b{display:block;font-size:20px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+tr.off{opacity:.45}a{color:var(--acc)}.up{color:var(--up)}.down{color:var(--down)}svg{width:100%;height:160px}button{font:inherit;padding:10px 16px;border:0;border-radius:8px;background:var(--acc);color:var(--bg);cursor:pointer}button:disabled{opacity:.5}
+</style>
+</head>
+<body><main>
+<h1>Ford Focus III хэтчбек Titanium 2015–2016</h1>
+<div class="mut" id="status">Загружаю…</div>
+<section class="card"><div class="form">
+<label>Где<select id="city"><option value="">Вся Украина</option><option value="Дніпро">Днепр</option></select></label>
+<label>Год<select id="year"><option value="">Любой</option><option>2015</option><option>2016</option></select></label>
+<label>Цена до, $<input id="max_" type="number" min="0" step="100" placeholder="без ограничения"></label>
+</div>
+<div class="stats"><div><span class="mut">Минимум</span><b id="min">—</b></div><div><span class="mut">Медиана</span><b id="med">—</b></div><div><span class="mut">Максимум</span><b id="max">—</b></div><div><span class="mut">Объявлений</span><b id="cnt">—</b></div></div></section>
+<section class="card"><h2>Объявления</h2><div class="scroll"><table><thead><tr><th>Авто</th><th>Цена</th><th>Изменение</th><th>Пробег, тыс.</th><th>Двигатель и коробка</th><th>ДТП</th><th>Примечание</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<p class="mut">Данные: <a href="https://auto.ria.com/" target="_blank" rel="noopener">AUTO.RIA</a>, только бензин и дизель (без электроверсий). «Не указано» не гарантирует, что машина без ДТП.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id), money=n=>Math.round(n).toLocaleString('ru-RU')+' $';
+let snaps=[];
+const median=a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+function el(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
+function render(){
+  if(!snaps.length)return;
+  const last=snaps[snaps.length-1], prev=snaps[snaps.length-2];
+  $('status').textContent='Последний замер: '+last.date;
+  const items=last.items.filter(i=>(!$('city').value||i.city===$('city').value)&&(!$('year').value||i.year===+$('year').value)&&(!+$('max_').value||i.price<=+$('max_').value)).sort((a,b)=>a.price-b.price);
+  const p=items.map(i=>i.price);
+  $('cnt').textContent=p.length;
+  $('min').textContent=p.length?money(Math.min(...p)):'—';$('med').textContent=p.length?money(median(p)):'—';$('max').textContent=p.length?money(Math.max(...p)):'—';
+  const before=new Map((prev?prev.items:[]).map(i=>[i.id,i.price]));
+  $('rows').replaceChildren(...items.map(i=>{
+    const tr=el('tr'), td=el('td'), a=el('a',i.year+' · '+i.city);
+    if(String(i.url).startsWith('https://')){a.href=i.url;a.target='_blank';a.rel='noopener'} td.append(a);
+    const diff=before.has(i.id)?i.price-before.get(i.id):0;
+    const change=prev&&!before.has(i.id)?el('td','новое'):el('td',diff?(diff>0?'+':'−')+money(Math.abs(diff)):'—',diff>0?'up':diff<0?'down':'');
+    tr.append(td,el('td',money(i.price)),change,el('td',i.km),el('td',i.engine),el('td',i.accident?'был':'не указано'),el('td',i.note||''));return tr;
+  }));
+}
+for(const id of['city','year','max_'])$(id).addEventListener('input',render);
+async function load(){
+  let r=await fetch('https://api.github.com/repos/kostyanmolokov-cmyk/rav4-tracker/contents/focus/data.json',{cache:'no-store',headers:{Accept:'application/vnd.github.raw+json'}}).catch(()=>null);
+  if(!r||!r.ok)r=await fetch('data.json',{cache:'no-store'});
+  if(!r.ok)throw 0;
+  snaps=(await r.json()).sort((a,b)=>a.date.localeCompare(b.date));render();
+}
+load().catch(()=>{$('status').textContent='Не удалось загрузить данные.'});
+</script>
+</body></html>

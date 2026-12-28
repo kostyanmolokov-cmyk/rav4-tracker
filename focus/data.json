@@ -1,0 +1,238 @@
+[
+ {
+  "date": "2026-12-28",
+  "items": [
+   {
+    "id": "36812179",
+    "year": 2015,
+    "price": 7900,
+    "km": 175,
+    "accident": true,
+    "city": "Кіцмань",
+    "engine": "2.0 бензин, Powershift",
+    "note": "",
+    "url": "https://auto.ria.com/uk/auto_ford_focus_36812179.html"
+   },
+   {
+    "id": "39228366",
+    "year": 2016,
+    "price": 9200,
+    "km": 128,
+    "accident": true,
+    "city": "Харків",
+    "engine": "2.0 дизель, Powershift",
+    "note": "",
+    "url": "https://auto.ria.com/uk/auto_ford_focus_39228366.html"
+   },
+   {
+    "id": "39611627",
+    "year": 2015,
+    "price": 8500,
+    "km": 130,
+    "accident": true,
+    "city": "Коростень",
+    "engine": "2.0 дизель, Powershift",
+    "note": "",
+    "url": "https://auto.ria.com/uk/auto_ford_focus_39611627.html"
+   },
+   {
+    "id": "39620886",
+    "year": 2016,
+    "price": 8500,
+    "km": 241,
+    "accident": true,
+    "city": "Знам'янка",
+    "engine": "2.0 бензин, Powershift",
+    "note": "",
+    "url": "https://auto.ria.com/uk/auto_ford_focus_39620886.html"
+   },
+   {
+    "id": "40086916",
+    "year": 2016,
+    "price": 8100,
+    "km": 170,
+    "accident": true,
+    "city": "Дніпро",
+    "engine": "2.0 бензин, Powershift",
+    "note": "",
+    "url": "https://auto.ria.com/uk/auto_ford_focus_40086916.html"
+   },
+   {
+    "id": "40189941",
+    "year": 2015,
+    "price": 7650,
+    "km": 146,
+    "accident": false,
+    "city": "Львів",
+    "engine": "1.0 бензин, механика",
+    "note": "",
+    "url": "https://auto.ria.com/uk/auto_ford_focus_40189941.html"
+   },
+   {
+    "id": "40200322",
+    "year": 2015,
+    "price": 8200,
+    "km": 112,
+    "accident": true,
+    "city": "Київ",
+    "engine": "2.0 дизель, Powershift",
+    "note": "",
+    "url": "https://auto.ria.com/uk/auto_ford_focus_40200322.html"
+   },
+   {
+    "id": "40332187",
+    "year": 2015,
+    "price": 8200,
+    "km": 189,
+    "accident": true,
+    "city": "Київ",
+    "engine": "2.0 бензин, Powershift",
+    "note": "",
+    "url": "https://auto.ria.com/uk/auto_ford_focus_40332187.html"
+   },
+   {
+    "id": "40709737",
+    "year": 2015,
+    "price": 7900,
+    "km": 116,
+    "accident": true,
+    "city": "Київ",
+    "engine": "2.0 бензин, Powershift",
+    "note": "",
+    "url": "https://auto.ria.com/uk/auto_ford_focus_40709737.html"
+   },
+   {
+    "id": "40720657",
+    "year": 2015,
+    "price": 8500,
+    "km": 117,
+    "accident": true,
+    "city": "Ірпінь",
+    "engine": "2.0 бензин, Powershift",
+    "note": "",
+    "url": "https://auto.ria.com/uk/auto_ford_focus_40720657.html"
+   },
+   {
+    "id": "40765046",
+    "year": 2016,
+    "price": 11200,
+    "km": 128,
+    "accident": true,
+    "city": "Львів",
+    "engine": "2.0 бензин, автомат",
+    "note": "",
+    "url": "https://auto.ria.com/uk/auto_ford_focus_40765046.html"
+   },
+   {
+    "id": "40794863",
+    "year": 2015,
+    "price": 8300,
+    "km": 140,
+    "accident": true,
+    "city": "Київ",
+    "engine": "2.0 бензин, Powershift",
+    "note": "",
+    "url": "https://auto.ria.com/uk/auto_ford_focus_40794863.html"
+   },
+   {
+    "id": "40802092",
+    "year": 2015,
+    "price": 8100,
+    "km": 85,
+    "accident": true,
+    "city": "Дубно",
+    "engine": "2.0 бензин, Powershift",
+    "note": "",
+    "url": "https://auto.ria.com/uk/auto_ford_focus_40802092.html"
+   },
+   {
+    "id": "40803839",
+    "year": 2015,
+    "price": 8000,
+    "km": 188,
+    "accident": true,
+    "city": "Білгород-Дністровський",
+    "engine": "2.0 дизель, уточнить коробку",
+    "note": "Данные о коробке и топливе расходятся",
+    "url": "https://auto.ria.com/uk/auto_ford_focus_40803839.html"
+   },
+   {
+    "id": "31897617",
+    "year": 2016,
+    "price": 7500,
+    "km": 121,
+    "accident": true,
+    "city": "Вінниця",
+    "engine": "2.0 дизель, Powershift",
+    "note": "В объявлении разное топливо",
+    "url": "https://auto.ria.com/uk/auto_ford_focus_31897617.html"
+   },
+   {
+    "id": "39843214",
+    "year": 2015,
+    "price": 9000,
+    "km": 197,
+    "accident": false,
+    "city": "Львів",
+    "engine": "1.5 бензин, механика",
+    "note": "",
+    "url": "https://auto.ria.com/uk/auto_ford_focus_39843214.html"
+   },
+   {
+    "id": "40152742",
+    "year": 2015,
+    "price": 9200,
+    "km": 107,
+    "accident": true,
+    "city": "Дніпро",
+    "engine": "2.0 бензин, Powershift",
+    "note": "",
+    "url": "https://auto.ria.com/uk/auto_ford_focus_40152742.html"
+   },
+   {
+    "id": "40249726",
+    "year": 2016,
+    "price": 10000,
+    "km": 149,
+    "accident": true,
+    "city": "Миколаїв",
+    "engine": "2.0 бензин, автомат",
+    "note": "",
+    "url": "https://auto.ria.com/uk/auto_ford_focus_40249726.html"
+   },
+   {
+    "id": "40269587",
+    "year": 2016,
+    "price": 8000,
+    "km": 210,
+    "accident": true,
+    "city": "Одеса",
+    "engine": "2.0 бензин, автомат",
+    "note": "",
+    "url": "https://auto.ria.com/uk/auto_ford_focus_40269587.html"
+   },
+   {
+    "id": "40647656",
+    "year": 2015,
+    "price": 7900,
+    "km": 146,
+    "accident": true,
+    "city": "Івано-Франківськ",
+    "engine": "2.0 бензин, Powershift",
+    "note": "",
+    "url": "https://auto.ria.com/uk/auto_ford_focus_40647656.html"
+   },
+   {
+    "id": "40755621",
+    "year": 2016,
+    "price": 7900,
+    "km": 120,
+    "accident": true,
+    "city": "Вінниця",
+    "engine": "2.0 бензин, уточнить коробку",
+    "note": "Коробка: в объявлении расхождение",
+    "url": "https://auto.ria.com/uk/auto_ford_focus_40755621.html"
+   }
+  ]
+ }
+]
